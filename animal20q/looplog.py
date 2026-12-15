@@ -64,6 +64,8 @@ class LoopLog:
         try:
             with open(self.path, 'a', newline='', encoding='utf-8') as f:
                 csv.writer(f).writerow([_fmt(c, row.get(c, '')) for c in COLS])
+                f.flush()
+                os.fsync(f.fileno())
         except OSError:
             pass
 

@@ -53,3 +53,5 @@ class Store:
         rec.setdefault('time', time.strftime('%Y-%m-%dT%H:%M:%S'))
         with open(self.session_path, 'a', encoding='utf-8') as f:
             f.write(json.dumps(rec, ensure_ascii=False) + '\n')
+            f.flush()
+            os.fsync(f.fileno())       # 전원을 바로 뽑아도 이 판 기록이 0바이트로 깨지지 않게
