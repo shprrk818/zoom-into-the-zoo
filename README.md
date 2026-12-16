@@ -53,6 +53,7 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 | Live results from the kiosk | `docs/보고서_자료/실측/` |
 | Failure log (F01–F15) | `docs/보고서_자료/failure_log.csv` |
 | Software test record | `docs/보고서_자료/software_tests.md` |
+| Demo video (60 s) and presentation slides | `demo/demo_video.mp4`, `demo/slides.pdf` |
 
 ## Reproduce the reported numbers
 
