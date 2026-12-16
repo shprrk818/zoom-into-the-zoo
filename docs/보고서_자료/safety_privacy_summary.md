@@ -28,7 +28,7 @@ Physical tests of camera refusal, height failure and the idle reset were not rec
 
 | Hazard | What we did | Status |
 |---|---|---|
-| Tipping | Base enlarged from 40 × 40 cm to 90 × 60 cm | Stayed upright in normal use; no tipping test |
+| Tipping | A 90 × 60 cm base was planned, but the final kiosk was built without it | Stayed upright in normal use; no tipping test. A wider base or fixing to a wall is needed before public use |
 | Head and neck bending | Internal supports and a thicker top plate | Observed only; no load test |
 | Exposed or loose wiring | Wiring closed behind the button panel; loose connections soldered | Shown in the demonstration |
 | Tripping on the power cable | Cable routed behind the kiosk | Confirmed by the team |
