@@ -55,11 +55,26 @@ This protocol describes how the team labels the workbook, as it is set up in the
 | Disagreements | 59, split 30/29 between the raters for a follow-up review |
 | Follow-up outcome | 29 definite, 28 unknown, ambiguous or species-dependent, 1 deferred, 1 question recommended for removal |
 
+The follow-up outcomes were 6 yes, 17 no, 6 multiple-choice, 16 unknown, 11 ambiguous, 1 species-dependent, 1 deferred (S050) and 1 recommended for future question removal (S070, question A31).
+
+**Kappa rule:** start from the 151 yes/no-format pairs, leave out 15 that contain "unknown", and count "differs by species" as "ambiguous" for both raters.
+
+**Files** (`labeling_validation/`)
+
+| File | Content |
+|---|---|
+| `Rater_A_final_164.xlsx`, `Rater_B_final_164.xlsx` | Original ratings, unchanged |
+| `G9_Kappa_results.xlsx` | Paired ratings, kappa calculation, disagreements |
+| `G9_Adjudication_59_Review_Combined.xlsx`, `Adjudication_review_59.md` | Follow-up review of the 59 disagreements |
+| `Labeling_review_AB.md` | Note on the paired review |
+| `APPROVAL_2026-12-16.md` | Approval record; replaces the "pending" status in the earlier notes |
+
 **How to read this**
 
 - Rater A used AI assistance, and the follow-up review was also AI-assisted. This is an assisted review, not a fully independent reliability test.
 - Both raters approved the follow-up outcomes on 16 December. The outcomes are provisional, not verified ground truth.
 - No benchmark label, question or difficulty setting was changed, so the reported simulation results are unaffected.
+- The archived v5 workbook was checked against its recorded SHA-256 (`ad6ec0360da10eb614b6350ec799028ba17db3d3e248439f5e2168a8ff040a`).
 - It has not been confirmed that the v5 workbook is identical to the workbook used for the 11 December benchmark.
 
 ## 6. Still open

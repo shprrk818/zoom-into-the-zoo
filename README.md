@@ -47,7 +47,7 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 | Model card | `docs/보고서_자료/model_card.md` |
 | Decision logic and device code | `animal20q/engine.py`, `animal20q/app.py`, `animal20q/hw_gpio.py` |
 | Data Sheet | `docs/보고서_자료/DATA_SHEET.md` |
-| Labelling protocol and agreement | `docs/보고서_자료/LABELING_PROTOCOL.md` |
+| Labelling protocol and agreement | `docs/보고서_자료/LABELING_PROTOCOL.md`, files in `docs/보고서_자료/labeling_validation/` |
 | Safety and privacy summary | `docs/보고서_자료/safety_privacy_summary.md` |
 | Dataset | `data/`, `docs/평가결과/baseline_games.csv`, `docs/보고서_자료/실측/results/` |
 | Live results from the kiosk | `docs/보고서_자료/실측/` |

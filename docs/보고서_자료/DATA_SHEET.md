@@ -1,4 +1,4 @@
-# Data Sheet — Guess My Animal! (ZOOm into the ZOO), A2-G9
+# Data Sheet — Guess My Animal! (ZOOm in the ZOO), A2-G9
 
 Updated 16 December 2026. Facts come from the files in this repository and from the team's final report.
 
@@ -31,13 +31,13 @@ Updated 16 December 2026. Facts come from the files in this repository and from 
 - Souvenir photos exist only in memory and in a temporary print file. Both are deleted at the end of the session or after a 6-minute timeout on the print screen (`app.end_session`, `printer.finish`).
 - Age samples (D8) keep numbers only (height, face width, inter-pupil width in cm, actual age, predicted age). They are saved only when the caregiver does not choose "don't save".
 - Consent is asked on the kiosk screen before the camera is used. The choices are: photo with height and face, height and face only, height only, or no camera (`App.guardian`).
-- Access to the Pi data is limited to project team members. This is a team policy; enforcement was not tested separately.
+- Access to the Pi data is limited to project team members. The PM confirmed this policy on 16 December 2026; enforcement was not tested separately.
 - The planned pilot with children did not take place, so there are no child participation or consent records from it. Players in the 30 recovered games were not identified.
 
 ## 4. Known gaps and risks
 
 - D5 and D6 are synthetic. Real children may answer differently: misconceptions, changing their animal mid-game, or not knowing a word.
-- D1 is a team-made draft. The workbook itself says the facts were not yet checked against keeper advice. 114 cells are marked ambiguous and none has a recorded check result yet.
+- D1 is a team-made draft. The workbook itself says the facts were not yet checked against keeper advice. The 11 December workbook has 114 flagged cells with no recorded resolution. The later review is separate; see Section 7.
 - Height overlaps strongly between ages, so the age model separates exact ages poorly. It gets about 88% within ±1 year on the synthetic test set.
 - D3 and D4 disagree slightly: the 2023 survey's 7-year-old boys are about 3.5 cm taller than the 2017 growth chart. The model follows the growth chart for height.
 
@@ -54,3 +54,7 @@ Updated 16 December 2026. Facts come from the files in this repository and from 
 - D1–D6 are kept in the repository.
 - D7 and D8 stay on the Pi's SD card under `~/.animal20q/`. D7 was copied off for the report; it holds button answers, times and results, with no images, height or exact age.
 - The team plans to delete participant-level Pi data and exported copies within seven days after final submission (by 23 December 2026). This is a plan, not a completed deletion.
+
+## 7. Label review of 16 December 2026
+
+Two team members labelled the same 164 cells. Exact agreement was 105/164 (64.0%) and Cohen's kappa was 0.32 on 136 eligible yes/no pairs. The 59 disagreements have provisional outcomes, approved by both raters, which are not verified ground truth. Full results are in `LABELING_PROTOCOL.md`, section 5, and the original files are in `labeling_validation/`.
