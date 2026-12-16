@@ -1,4 +1,82 @@
-# 동물 스무고개 AI · 라즈베리파이 버전
+# ZOOm in the ZOO: an age-adaptive animal guessing kiosk
+
+**Team A2-G9 · ACDT 2026 Project 2 · Grand Project, Track A (Seoul Children's Grand Park)**
+
+A child secretly picks an animal from the zoo and answers questions with five physical buttons. A Raspberry Pi 5 updates the probability of each animal after every answer, asks the most informative next question, and guesses only when it is confident enough. The earlier working title, *Guess My Animal!*, still appears in some files.
+
+## Quick start (no hardware needed)
+
+```bash
+git clone <this repository's URL> && cd zoom-into-the-zoo
+python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+.venv/bin/python -m animal20q --camera virtual --no-serial --debug   # keyboard input
+.venv/bin/python -m pytest -q   # software tests (also needs: pip install gpiozero)
+```
+
+## Run on the kiosk
+
+1. Copy this folder to `~/animal20q` on the Pi (Raspberry Pi OS Bookworm, 64-bit).
+2. Run `bash scripts/setup.sh` once with internet access, then reboot.
+3. Wire the five buttons as in the table below and connect the Galaxy Tab S6 Lite by USB, with the IP Webcam app running.
+4. The `animal20q` service starts the game at boot. Logs: `journalctl -u animal20q -f`.
+
+| Button | Pi pin (BCM) | Function |
+|---|---|---|
+| 1 green | 11 (GPIO17) | first option |
+| 2 red | 13 (GPIO27) | second option |
+| 3 yellow | 15 (GPIO22) | third option |
+| 4 blue | 29 (GPIO5) | fourth option |
+| 5 grey | 31 (GPIO6) | "I don't know"; hold 5 s for the staff screen |
+| Ground | 39 | common ground for all buttons |
+
+**Final build:** five buttons, no Arduino, **no ear LEDs and no separate back button**. The wiring drawing `배선도.png` also shows two optional ear LEDs (GPIO13, GPIO19). We left them out of the final kiosk so that children focus on the questions on the screen. The code still supports them as an option.
+
+## Decision rule and fail-safe
+
+- **Guess** when the top animal has probability ≥ 0.85, leads the second by ≥ 0.45, and at least 4 questions have been asked. Otherwise ask the question with the highest expected information gain.
+- **Fail-safe:** no camera, camera declined, or three failed height readings → age is chosen with the buttons. No input for 120 s → the session ends and the photo is deleted.
+
+## Where to find the evidence
+
+| Item | Location |
+|---|---|
+| Logger | `animal20q/looplog.py`, `animal20q/store.py` |
+| Non-ML baseline and benchmark | `tools/eval_baselines.py`; results in `docs/평가결과/` |
+| Training code | `animal20q/age_train.py`, `animal20q/age_lr.py`, `animal20q/train.py` |
+| Exported model | `data/age_lr_default.json` (age band); `data/Animal_20Q_RaspberryPi_Data.xlsx` (animal engine) |
+| Model card | `docs/보고서_자료/model_card.md` |
+| Decision logic and device code | `animal20q/engine.py`, `animal20q/app.py`, `animal20q/hw_gpio.py` |
+| Data Sheet | `docs/보고서_자료/DATA_SHEET.md` |
+| Labelling protocol and agreement | `docs/보고서_자료/LABELING_PROTOCOL.md` |
+| Safety and privacy summary | `docs/보고서_자료/safety_privacy_summary.md` |
+| Dataset | `data/`, `docs/평가결과/baseline_games.csv`, `docs/보고서_자료/실측/results/` |
+| Live results from the kiosk | `docs/보고서_자료/실측/` |
+| Failure log (F01–F15) | `docs/보고서_자료/failure_log.csv` |
+| Software test record | `docs/보고서_자료/software_tests.md` |
+
+## Reproduce the reported numbers
+
+```bash
+D="docs/보고서_자료/실측/results"
+python3 tools/eval_baselines.py                                            # simulated benchmark
+python3 tools/sensitivity_check.py docs/평가결과/baseline_games.csv out.csv   # sensitivity checks
+python3 -m animal20q.age_train --simulate 2000                             # age model
+python3 tools/shadow_replay.py "$D/sessions_repaired.jsonl" "$D"           # real games vs B2
+```
+
+## Credits and licences
+
+- Species list: Seoul Children's Grand Park animal-status page (no open-licence mark found).
+- Height reference: 2017 Korean National Growth Charts, KDCA and Korean Pediatric Society.
+- Face-size reference: Size Korea 2023 survey, Korean Agency for Technology and Standards.
+- Face landmark model: MediaPipe.
+- No licence has been assigned to the team's own code and question workbook.
+
+---
+
+# 자세한 한국어 설명
+
+## 동물 스무고개 AI · 라즈베리파이 버전
 
 > **v2 (11월 24일):** 성급한 추측·같은 질문 반복 고침, 학습 모드(머신러닝), 나이대별 질문 말투, 기린 화면, TTS 목소리 파일, 나이 측정 실험 → [README_v2.md](README_v2.md)
 
@@ -13,13 +91,15 @@
 
 ## 0. 최종 부스 구성: 라즈베리파이 + 브레드보드 + 갤럭시탭 (아두이노 없음)
 
+> **최종 완성품에서는 귀 LED 2개를 뺐어요.** 아이가 키오스크 화면의 질문에 더 집중하게 하려는 설계 결정이에요. 별도 뒤로가기 버튼도 달지 않았어요. 아래 배선도와 표의 귀 LED는 코드가 지원하는 선택 부품이에요. LED 줄은 건너뛰고 버튼 5개와 GND만 꽂으면 최종 구성과 같아요.
+
 ![브레드보드 배선도](배선도.png)
 
 | 장치 | 역할 | 연결 |
 |---|---|---|
-| 라즈베리파이 5 | 게임·나이 모델 실행, 갤탭 조종(adb), **버튼·귀 LED 직접 제어(GPIO)** | 공식 27W(5V 5A) 전원 |
+| 라즈베리파이 5 | 게임·나이 모델 실행, 갤탭 조종(adb), **버튼 직접 연결(GPIO)** | 공식 27W(5V 5A) 전원 |
 | 갤럭시탭 S6 Lite | **화면 표시 전용**: 아이 화면(크롬)·효과음·말하기, 전면 카메라(IP Webcam) → 키·얼굴·사진. 터치로는 조작 안 됨 | 파이 USB-A ↔ 탭 USB-C |
-| 브레드보드 | 버튼 5개, 기린 귀 LED 2개, 220Ω 저항 2개 | 파이 GPIO 핀 ↔ 암-수 점퍼선 8개 |
+| 브레드보드 | 버튼 5개 | 파이 GPIO 핀 ↔ 암-수 점퍼선 6개 |
 
 **꽂는 위치** (구멍 이름은 브레드보드에 인쇄된 숫자·글자)
 
@@ -30,15 +110,15 @@
 | 버튼 3번 (노랑 카드) | 핀 15 (GPIO22) → a17 | e17·e19·f17·f19 | j19 → − 줄 |
 | 버튼 4번 (파랑 카드) | 핀 29 (GPIO5) → a23 | e23·e25·f23·f25 | j25 → − 줄 |
 | 버튼 5번 (모르겠어요) | 핀 31 (GPIO6) → a29 | e29·e31·f29·f31 | j31 → − 줄 |
-| 왼쪽 귀 LED | 핀 33 (GPIO13) → a40 | 저항 b40–b44, LED 긴 다리(+) e44 · 짧은 다리(−) f44 | j44 → − 줄 |
-| 오른쪽 귀 LED | 핀 35 (GPIO19) → a50 | 저항 b50–b54, LED 긴 다리(+) e54 · 짧은 다리(−) f54 | j54 → − 줄 |
+| (선택, 미설치) 왼쪽 귀 LED | 핀 33 (GPIO13) → a40 | 저항 b40–b44, LED 긴 다리(+) e44 · 짧은 다리(−) f44 | j44 → − 줄 |
+| (선택, 미설치) 오른쪽 귀 LED | 핀 35 (GPIO19) → a50 | 저항 b50–b54, LED 긴 다리(+) e54 · 짧은 다리(−) f54 | j54 → − 줄 |
 | GND | 핀 39 → 아래 − 줄 (예: 60번) | | |
 
 - **핀 번호 세는 법:** 40핀에서 네모 납땜이 핀 1이에요. 그 옆(바깥 모서리 쪽)이 핀 2이고, 홀수 핀(1, 3, 5…)이 안쪽 줄, 짝수 핀이 바깥쪽 줄이에요. 이 배선은 **홀수 줄(안쪽)만** 써요.
 - **버튼:** 가운데 홈(e·f 사이)을 걸쳐서 꽂아요. 신호는 a줄, GND는 j줄로 **대각선** 다리를 써서, 버튼이 90° 돌아가 꽂혀도 동작해요. 저항은 필요 없어요 (라즈베리파이 내부 풀업).
 - **LED:** 긴 다리(+)가 e줄, 짧은 다리(−)가 f줄이에요. 반대로 꽂으면 안 켜질 뿐 고장 나지는 않아요.
 - **전원:** 5V·3.3V 핀은 쓰지 않아요. 선은 **라즈베리파이를 끈 상태에서** 꽂고 빼요.
-- **귀 LED 동작:**
+- **귀 LED 동작 (달았을 때만):**
   - AI가 1등 동물을 믿는 정도만큼 두 귀가 밝아져요.
   - 추측 직전에는 왼쪽·오른쪽이 번갈아 깜빡여요.
   - 맞히면 둘 다 3번, 틀리면 왼쪽 귀만 3번 깜빡여요.
@@ -135,7 +215,7 @@ animal20q/            프로그램
   store.py            학습 표·세션 기록 (개인정보 없는 항목만)
   sim.py              가상 아이 시뮬레이션
   textutil.py         조사(은/는…)·현재형 바꾸기
-arduino/buttons_gauge/buttons_gauge.ino 아두이노 우노 스케치 (버튼 5개 + 기린 귀 LED 2개) ← 최종 부스용
+arduino/buttons_gauge/buttons_gauge.ino 아두이노 우노 스케치 (버튼 5개 + 기린 귀 LED 2개, 최종 완성품에는 쓰지 않음)
 arduino/buttons_leds/buttons_leds.ino   (예전) 버튼 LED·DFPlayer용
 arduino/tft_display/tft_display.ino     아두이노 우노 스케치 (2.4인치 TFT 화면 + 터치 + RGB LED + 진동)
 data/Animal_20Q_RaspberryPi_Data.xlsx   질문 은행·엔진 설정값·대사·키 기준표

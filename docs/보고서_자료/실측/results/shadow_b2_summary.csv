@@ -1,0 +1,7 @@
+games,method,wins,n,rate,wilson95,engine_only,b2_only,mcnemar_p_two_sided
+all completed games,engine,22,28,78.6,"(60.5, 89.8)",,,
+all completed games,b2_win_lower,11,28,39.3,"(23.6, 57.6)",11,0,0.001
+all completed games,b2_win_upper,18,28,64.3,"(45.8, 79.3)",6,2,0.2891
+without single-button games,engine,13,19,68.4,"(46.0, 84.6)",,,
+without single-button games,b2_win_lower,9,19,47.4,"(27.3, 68.3)",4,0,0.125
+without single-button games,b2_win_upper,12,19,63.2,"(41.0, 80.9)",3,2,1.0

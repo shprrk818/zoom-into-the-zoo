@@ -1,6 +1,6 @@
 # Labelling Protocol — animal–question table (workbook D1)
 
-This protocol describes how the team labels the workbook, as it is set up in the workbook's own instruction sheets (`읽어 주세요`, `애매한 칸 확인`, `뺀 질문`, `1단계 구분 확인`). Items not yet done are marked **[NOT DONE]**, so the report does not claim them.
+This protocol describes how the team labels the workbook, as it is set up in the workbook's own instruction sheets (`읽어 주세요`, `애매한 칸 확인`, `뺀 질문`, `1단계 구분 확인`). Section 5 reports the agreement check of 15–16 December 2026.
 
 ## 1. Unit of labelling
 
@@ -41,13 +41,29 @@ This protocol describes how the team labels the workbook, as it is set up in the
   - 3 rows: needs fixing
   - 62 rows: no status yet
   - 0 rows: confirmed
-- **[NOT DONE]** Double labelling of at least 10% of cells by a second person.
-- **[NOT DONE]** Agreement statistic (Cohen's kappa).
-- **[NOT DONE]** Adjudication record.
 
-## 5. To finish before claiming label quality (suggested procedure)
+## 5. Agreement check (15–16 December 2026)
 
-1. Two team members independently label a random 10% sample of Stage 1 cells: 164 of the 1,633 cells (71 questions × 23 animals). They must not see the existing values.
-2. Compute Cohen's kappa over the yes / no / ambiguous categories.
-3. Resolve disagreements together and write each decision in the sheet `애매한 칸 확인`, column "확인 결과".
-4. Update the team-check column and report the counts.
+| Item | Result |
+|---|---|
+| Sample | 164 of 1,633 Stage 1 cells (10.04%), random, seed 20261215, 68 distinct questions, drawn from the archived 6 December v5 workbook |
+| Raters | Two team members labelled the same items |
+| Exact agreement, all pairs | 105/164 (64.0%) |
+| Exact agreement, without 15 pairs containing "unknown" | 105/149 (70.5%) |
+| Agreement on 136 eligible yes/no-format pairs | 98/136 (72.1%); expected by chance 58.8% |
+| Cohen's kappa on those 136 pairs | 0.32 (limited agreement beyond chance) |
+| Disagreements | 59, split 30/29 between the raters for a follow-up review |
+| Follow-up outcome | 29 definite, 28 unknown, ambiguous or species-dependent, 1 deferred, 1 question recommended for removal |
+
+**How to read this**
+
+- Rater A used AI assistance, and the follow-up review was also AI-assisted. This is an assisted review, not a fully independent reliability test.
+- Both raters approved the follow-up outcomes on 16 December. The outcomes are provisional, not verified ground truth.
+- No benchmark label, question or difficulty setting was changed, so the reported simulation results are unaffected.
+- It has not been confirmed that the v5 workbook is identical to the workbook used for the 11 December benchmark.
+
+## 6. Still open
+
+- The 114 flagged cells have no recorded check result, and no Stage 1 row is marked confirmed.
+- Site-dependent questions still need a check at the zoo or with a keeper.
+- Label reliability is therefore not established.
